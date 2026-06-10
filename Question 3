@@ -1,0 +1,40 @@
+#include <iostream>
+#include <cctype>   
+using namespace std;
+
+int countWords(const char* str);
+
+int main() {
+    const int SIZE = 200;
+    char userInput[SIZE];
+
+  
+    cout << "Enter a string: ";
+    cin.getline(userInput, SIZE);
+
+    int wordCount = countWords(userInput);
+
+    cout << "The number of words in the string is: " << wordCount << endl;
+
+    return 0;
+}
+
+int countWords(const char* str) {
+    int count = 0;
+    bool inWord = false; 
+
+    while (*str != '\0') {
+       
+        if (isspace(*str)) {
+            inWord = false; 
+        } 
+        else if (!inWord) {
+            inWord = true;
+            count++;
+        }
+        
+        str++; 
+    }
+
+    return count;
+}
